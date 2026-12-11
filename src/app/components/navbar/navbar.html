@@ -1,0 +1,63 @@
+<header class="navbar">
+  <div class="navbar-inner container">
+    <a class="brand" routerLink="/tasks" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">✓</span>
+      <span class="brand-text">
+        <span class="brand-title">{{ 'app.title' | translate }}</span>
+        <span class="brand-sub">{{ 'app.subtitle' | translate }}</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-nav"
+      aria-label="Toggle navigation menu"
+    >
+      <span aria-hidden="true">{{ menuOpen() ? '✕' : '☰' }}</span>
+    </button>
+
+    <nav id="primary-nav" class="nav-links" [class.open]="menuOpen()" aria-label="Primary">
+      <a
+        routerLink="/tasks"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="closeMenu()"
+      >
+        {{ 'nav.tasks' | translate }}
+      </a>
+      <a routerLink="/tasks/new" routerLinkActive="active" (click)="closeMenu()">
+        {{ 'nav.newTask' | translate }}
+      </a>
+
+      <div class="nav-meta">
+        <span class="progress-pill" aria-live="polite">
+          {{ state.stats().done }}/{{ state.stats().total }} {{ 'nav.completed' | translate }}
+        </span>
+
+        <div class="lang-switch" role="group" [attr.aria-label]="'nav.language' | translate">
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="i18n.locale() === 'en'"
+            [attr.aria-pressed]="i18n.locale() === 'en'"
+            (click)="switchLocale('en')"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            [class.active]="i18n.locale() === 'es'"
+            [attr.aria-pressed]="i18n.locale() === 'es'"
+            (click)="switchLocale('es')"
+          >
+            ES
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

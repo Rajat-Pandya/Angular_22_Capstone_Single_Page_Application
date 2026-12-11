@@ -1,0 +1,68 @@
+<section class="quick-add card" aria-labelledby="quick-add-heading">
+  <h2 id="quick-add-heading" class="quick-add-title">{{ 'quickAdd.title' | translate }}</h2>
+
+  <form #quickForm="ngForm" (ngSubmit)="onSubmit(quickForm)" class="quick-add-form" novalidate>
+    <div class="field title-field">
+      <label for="quick-title">{{ 'quickAdd.taskTitle' | translate }} *</label>
+      <input
+        id="quick-title"
+        name="title"
+        type="text"
+        [(ngModel)]="model.title"
+        #titleCtrl="ngModel"
+        required
+        minlength="3"
+        maxlength="80"
+        [placeholder]="'quickAdd.taskTitlePlaceholder' | translate"
+        [attr.aria-invalid]="titleCtrl.invalid && (titleCtrl.touched || quickForm.submitted)"
+        aria-describedby="quick-title-error"
+      />
+      @if (titleCtrl.invalid && (titleCtrl.touched || quickForm.submitted)) {
+        <small id="quick-title-error" class="field-error" role="alert">
+          @if (titleCtrl.errors?.['required']) {
+            {{ 'quickAdd.titleRequired' | translate }}
+          } @else if (titleCtrl.errors?.['minlength']) {
+            {{ 'quickAdd.titleMinLength' | translate }}
+          } @else if (titleCtrl.errors?.['maxlength']) {
+            {{ 'quickAdd.titleMaxLength' | translate }}
+          }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="quick-category">{{ 'quickAdd.category' | translate }} *</label>
+      <input
+        id="quick-category"
+        name="category"
+        type="text"
+        [(ngModel)]="model.category"
+        #categoryCtrl="ngModel"
+        required
+        maxlength="40"
+        [attr.aria-invalid]="categoryCtrl.invalid && (categoryCtrl.touched || quickForm.submitted)"
+        aria-describedby="quick-category-error"
+      />
+      @if (categoryCtrl.invalid && (categoryCtrl.touched || quickForm.submitted)) {
+        <small id="quick-category-error" class="field-error" role="alert">
+          {{ 'quickAdd.categoryRequired' | translate }}
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="quick-priority">{{ 'quickAdd.priority' | translate }}</label>
+      <select id="quick-priority" name="priority" [(ngModel)]="model.priority">
+        <option value="low">{{ 'priority.low' | translate }}</option>
+        <option value="medium">{{ 'priority.medium' | translate }}</option>
+        <option value="high">{{ 'priority.high' | translate }}</option>
+      </select>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+        {{ 'quickAdd.submit' | translate }}
+      </button>
+    </div>
+  </form>
+</section>

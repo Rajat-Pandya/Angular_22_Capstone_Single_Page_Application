@@ -1,0 +1,137 @@
+<section class="form-page">
+  <div class="form-nav">
+    <a routerLink="/tasks" class="btn btn-ghost">{{ 'detail.back' | translate }}</a>
+  </div>
+
+  <div class="card form-card">
+    <header class="form-header">
+      <h1>{{ (isEditMode() ? 'form.editHeading' : 'form.createHeading') | translate }}</h1>
+      <p class="form-subtitle">{{ 'form.subtitle' | translate }}</p>
+    </header>
+
+    @if (loading()) {
+      <p aria-live="polite">{{ 'list.loading' | translate }}</p>
+    } @else {
+      @if (submitError(); as err) {
+        <div class="alert-error" role="alert">{{ err }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="reactive-form" novalidate>
+        <div class="form-field">
+          <label for="task-title">{{ 'form.title' | translate }} *</label>
+          <input
+            id="task-title"
+            type="text"
+            formControlName="title"
+            [attr.aria-invalid]="isInvalid('title')"
+            aria-describedby="title-error"
+          />
+          @if (isInvalid('title')) {
+            <small id="title-error" class="field-error" role="alert">
+              @if (hasError('title', 'required')) {
+                {{ 'form.err.titleRequired' | translate }}
+              } @else if (hasError('title', 'minlength')) {
+                {{ 'form.err.titleMin' | translate }}
+              } @else if (hasError('title', 'maxlength')) {
+                {{ 'form.err.titleMax' | translate }}
+              }
+            </small>
+          }
+        </div>
+
+        <div class="form-field">
+          <label for="task-description">{{ 'form.description' | translate }}</label>
+          <textarea
+            id="task-description"
+            rows="4"
+            formControlName="description"
+            [attr.aria-invalid]="isInvalid('description')"
+            aria-describedby="desc-error"
+          ></textarea>
+          @if (hasError('description', 'maxlength')) {
+            <small id="desc-error" class="field-error" role="alert">
+              {{ 'form.err.descMax' | translate }}
+            </small>
+          }
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="task-status">{{ 'form.status' | translate }}</label>
+            <select id="task-status" formControlName="status">
+              <option value="todo">{{ 'status.todo' | translate }}</option>
+              <option value="in-progress">{{ 'status.in-progress' | translate }}</option>
+              <option value="done">{{ 'status.done' | translate }}</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="task-priority">{{ 'form.priority' | translate }}</label>
+            <select id="task-priority" formControlName="priority">
+              <option value="low">{{ 'priority.low' | translate }}</option>
+              <option value="medium">{{ 'priority.medium' | translate }}</option>
+              <option value="high">{{ 'priority.high' | translate }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="task-category">{{ 'form.category' | translate }} *</label>
+            <input
+              id="task-category"
+              type="text"
+              formControlName="category"
+              [attr.aria-invalid]="isInvalid('category')"
+              aria-describedby="category-error"
+            />
+            @if (hasError('category', 'required')) {
+              <small id="category-error" class="field-error" role="alert">
+                {{ 'form.err.categoryRequired' | translate }}
+              </small>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="task-dueDate">{{ 'form.dueDate' | translate }}</label>
+            <input
+              id="task-dueDate"
+              type="date"
+              formControlName="dueDate"
+              [attr.aria-invalid]="isInvalid('dueDate')"
+              aria-describedby="dueDate-error"
+            />
+            @if (hasError('dueDate', 'pastDate')) {
+              <small id="dueDate-error" class="field-error" role="alert">
+                {{ 'form.err.dueDatePast' | translate }}
+              </small>
+            }
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="task-assignee">{{ 'form.assignee' | translate }}</label>
+            <input id="task-assignee" type="text" formControlName="assignee" />
+          </div>
+
+          <div class="form-field">
+            <label for="task-tags">{{ 'form.tags' | translate }}</label>
+            <input id="task-tags" type="text" formControlName="tagsInput" placeholder="angular, api, ui" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <a routerLink="/tasks" class="btn btn-secondary">{{ 'form.cancel' | translate }}</a>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting()">
+            @if (submitting()) {
+              {{ 'form.saving' | translate }}
+            } @else {
+              {{ (isEditMode() ? 'form.save' : 'form.create') | translate }}
+            }
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</section>

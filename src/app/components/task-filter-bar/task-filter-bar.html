@@ -1,0 +1,72 @@
+<form class="filter-bar card" #filterForm="ngForm" (submit)="$event.preventDefault()" novalidate>
+  <div class="filter-field search-field">
+    <label for="task-search">{{ 'filter.searchLabel' | translate }}</label>
+    <input
+      id="task-search"
+      name="q"
+      type="search"
+      [ngModel]="filter().q"
+      (ngModelChange)="onSearchChange($event)"
+      #searchModel="ngModel"
+      minlength="2"
+      [placeholder]="'filter.searchPlaceholder' | translate"
+      [attr.aria-invalid]="searchModel.invalid && searchModel.dirty && filter().q.length > 0"
+      aria-describedby="search-help-error"
+    />
+    @if (searchModel.errors?.['minlength'] && filter().q.length > 0) {
+      <small id="search-help-error" class="field-error" role="alert">
+        {{ 'filter.searchMinError' | translate }}
+      </small>
+    }
+  </div>
+
+  <div class="filter-field">
+    <label for="filter-status">{{ 'filter.statusLabel' | translate }}</label>
+    <select
+      id="filter-status"
+      name="status"
+      [ngModel]="filter().status"
+      (ngModelChange)="onStatusChange($event)"
+    >
+      <option value="all">{{ 'filter.allStatuses' | translate }}</option>
+      <option value="todo">{{ 'status.todo' | translate }}</option>
+      <option value="in-progress">{{ 'status.in-progress' | translate }}</option>
+      <option value="done">{{ 'status.done' | translate }}</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="filter-priority">{{ 'filter.priorityLabel' | translate }}</label>
+    <select
+      id="filter-priority"
+      name="priority"
+      [ngModel]="filter().priority"
+      (ngModelChange)="onPriorityChange($event)"
+    >
+      <option value="all">{{ 'filter.allPriorities' | translate }}</option>
+      <option value="high">{{ 'priority.high' | translate }}</option>
+      <option value="medium">{{ 'priority.medium' | translate }}</option>
+      <option value="low">{{ 'priority.low' | translate }}</option>
+    </select>
+  </div>
+
+  <div class="filter-field">
+    <label for="filter-sort">{{ 'filter.sortLabel' | translate }}</label>
+    <select
+      id="filter-sort"
+      name="sortBy"
+      [ngModel]="filter().sortBy"
+      (ngModelChange)="onSortChange($event)"
+    >
+      <option value="newest">{{ 'filter.sortNewest' | translate }}</option>
+      <option value="dueDate">{{ 'filter.sortDueDate' | translate }}</option>
+      <option value="priority">{{ 'filter.sortPriority' | translate }}</option>
+    </select>
+  </div>
+
+  <div class="filter-actions">
+    <button type="button" class="btn btn-secondary" (click)="resetFilters.emit()">
+      {{ 'filter.reset' | translate }}
+    </button>
+  </div>
+</form>

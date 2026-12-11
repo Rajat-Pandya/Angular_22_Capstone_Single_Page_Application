@@ -1,0 +1,57 @@
+<article class="task-card card" [class.is-done]="task().status === 'done'">
+  <div class="card-top">
+    <span class="badge" [class]="'badge badge-priority-' + task().priority">
+      {{ ('priority.' + task().priority) | translate }}
+    </span>
+    <span class="badge" [class]="'badge badge-status-' + task().status">
+      {{ ('status.' + task().status) | translate }}
+    </span>
+    <span class="category-chip">{{ task().category }}</span>
+  </div>
+
+  <h3 class="task-title">
+    <a [routerLink]="['/tasks', task().id]">{{ task().title }}</a>
+  </h3>
+
+  @if (task().description) {
+    <p class="task-desc">{{ task().description }}</p>
+  }
+
+  <dl class="task-meta">
+    <div>
+      <dt>{{ 'card.due' | translate }}:</dt>
+      <dd [class.overdue]="isOverdue">
+        {{ task().dueDate || ('card.noDue' | translate) }}
+      </dd>
+    </div>
+    <div>
+      <dt>{{ 'card.assignee' | translate }}:</dt>
+      <dd>{{ task().assignee || ('card.unassigned' | translate) }}</dd>
+    </div>
+  </dl>
+
+  <div class="card-actions">
+    <button
+      type="button"
+      class="btn btn-sm btn-secondary"
+      (click)="toggleComplete.emit(task())"
+      [attr.aria-label]="(task().status === 'done' ? 'card.markTodo' : 'card.markDone') | translate"
+    >
+      {{ (task().status === 'done' ? 'card.markTodo' : 'card.markDone') | translate }}
+    </button>
+
+    <div class="right-actions">
+      <a class="btn btn-sm btn-ghost" [routerLink]="['/tasks', task().id]">
+        {{ 'card.view' | translate }}
+      </a>
+      <button
+        type="button"
+        class="btn btn-sm btn-danger-outline"
+        (click)="deleteTask.emit(task().id)"
+        [attr.aria-label]="('card.delete' | translate) + ': ' + task().title"
+      >
+        {{ 'card.delete' | translate }}
+      </button>
+    </div>
+  </div>
+</article>

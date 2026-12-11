@@ -1,59 +1,118 @@
-# TaskflowSpa
+# TaskFlow — Angular 22 Capstone Single Page Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+A responsive, accessible, bilingual (**English / Spanish**) Task Manager SPA built with **Angular 22**, **Signals**, **Reactive & Template-Driven Forms**, **HttpClient**, and a zero-dependency **Mock REST API**.
 
-## Development server
+---
 
-To start a local development server, run:
+## Key Features
 
-```bash
-ng serve
+- **Responsive SPA Layout**: Sticky navigation bar with mobile menu drawer, responsive stats grid, and card layout.
+- **Routing (5 Routes)**:
+  - `/tasks` — Task list view with live stats, quick-add form, and search/filter/sort bar
+  - `/tasks/new` — Create task view (Reactive Form)
+  - `/tasks/:id` — Task detail view with status toggle, metadata, tags, edit, and delete actions
+  - `/tasks/:id/edit` — Edit task view (Reactive Form pre-populated from API)
+  - `**` — 404 Not Found fallback page
+- **Component Communication & Lifecycle Hooks**:
+  - 8 standalone components (`App`, `NavbarComponent`, `TaskListComponent`, `TaskCardComponent`, `TaskFilterBarComponent`, `QuickAddTaskComponent`, `TaskDetailComponent`, `TaskFormComponent`, `ToastComponent`, `NotFoundComponent`)
+  - Signal `input()` / `output()` bindings between parent and child components (`TaskListComponent` ↔ `TaskCardComponent`, `TaskFilterBarComponent`, `QuickAddTaskComponent`)
+  - Lifecycle hooks: `OnInit` (`TaskListComponent`, `TaskDetailComponent`, `TaskFormComponent`), `OnChanges` (`TaskCardComponent` overdue check), `OnDestroy` (`TaskDetailComponent` route subscription cleanup)
+- **Both Form Approaches with Validation**:
+  - **Template-Driven Forms (`FormsModule`)**: `QuickAddTaskComponent` (`required`, `minlength`, `maxlength`) and `TaskFilterBarComponent` (`minlength` search validation)
+  - **Reactive Forms (`ReactiveFormsModule`)**: `TaskFormComponent` with built-in validators and a custom `futureOrTodayDateValidator`
+- **HTTP CRUD Service + Mock REST API**:
+  - `TaskApiService` uses Angular `HttpClient` (`withFetch()`) for `GET`, `POST`, `PATCH`, and `DELETE` against `/api/tasks`, plus error handling and retry UI
+  - Local Node.js mock REST API (`mock-api/server.mjs`) backed by `mock-api/db.seed.json` and proxied via `proxy.conf.json`
+- **Shared State Management**:
+  - `TaskStateService` manages `tasks`, `loading`, `error`, `filter`, `toast`, and `computed` `stats` / `filteredTasks` using Angular Signals
+- **Accessibility (a11y)**:
+  - Skip-to-main-content link, semantic landmarks (`<header>`, `<nav>`, `<main>`, `<footer>`, `<article>`), `:focus-visible` outlines, `aria-live="polite"` regions, `aria-invalid`, and `aria-describedby` error associations
+- **Internationalization (i18n)**:
+  - Instant `EN` / `ES` locale switching via `TranslationService` and `TranslatePipe`, persisted in `localStorage` and synced to `<html lang="...">`
+
+---
+
+## Architecture Notes
+
+```text
+src/app/
+├── components/
+│   ├── navbar/            # Shared state progress pill, EN/ES switcher, responsive nav
+│   ├── not-found/         # 404 route fallback
+│   ├── quick-add-task/    # Template-driven quick-add form with validation
+│   ├── task-card/         # Presentational card (input/output + OnChanges)
+│   ├── task-detail/       # Detail route (OnInit/OnDestroy + API fetch)
+│   ├── task-filter-bar/   # Template-driven search/filter/sort bar
+│   ├── task-form/         # Reactive create/edit form + custom date validator
+│   ├── task-list/         # Main dashboard route (OnInit + stats + grid)
+│   └── toast/             # Accessible status/error toast banner
+├── i18n/
+│   └── translations.ts    # English (en) & Spanish (es) dictionaries
+├── models/
+│   └── task.model.ts      # TypeScript interfaces & DTOs
+├── pipes/
+│   └── translate.pipe.ts  # Signal-aware translation pipe
+└── services/
+    ├── task-api.service.ts    # HttpClient REST CRUD service
+    ├── task-state.service.ts  # Signal-based shared state & computed stats
+    └── translation.service.ts # Locale state & persistence
+mock-api/
+├── db.seed.json           # Seed data (6 sample tasks)
+└── server.mjs             # Zero-dependency Node HTTP REST API on port 3001
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Node.js**: `^22.22.3 || ^24.15.0 || >=26.0.0` (required by Angular CLI 22)
+- **npm**: `>= 8.0.0`
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Setup & Run Locally
 
-```bash
-ng generate --help
-```
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Building
+2. **Seed mock data** (optional — `mock-api/db.json` is auto-created from `mock-api/db.seed.json` on first API start):
+   ```bash
+   npm run seed
+   ```
 
-To build the project run:
+3. **Start the Mock REST API** (Terminal 1, listens on `http://localhost:3001`):
+   ```bash
+   npm run api
+   ```
 
-```bash
-ng build
-```
+4. **Start the Angular dev server** (Terminal 2, proxies `/api` to port `3001`):
+   ```bash
+   npm start
+   ```
+   Open [http://localhost:4200](http://localhost:4200) in your browser.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## Build & Test
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- **Production build**:
+  ```bash
+  npm run build
+  ```
+- **Run unit tests (Vitest)**:
+  ```bash
+  npx ng test --watch=false
+  ```
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+## Demo Walkthrough
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Open `http://localhost:4200` to view the 6 seeded tasks and live statistics bar.
+2. Submit the **Quick Add Task** form empty to see template-driven validation messages, then add a valid task.
+3. Filter tasks by status, priority, or search query, and sort by due date or priority.
+4. Click **Details** on any task to open `/tasks/:id`, toggle its completion status, or click **Edit Task** (`/tasks/:id/edit`) to test the Reactive Form and custom due-date validator.
+5. Toggle **EN / ES** in the top navigation bar to switch the entire interface between English and Spanish.
+6. Click **Reset Demo Data** at any time to restore the original 6 seeded tasks.

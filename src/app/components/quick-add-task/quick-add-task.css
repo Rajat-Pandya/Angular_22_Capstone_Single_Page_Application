@@ -1,0 +1,46 @@
+.quick-add {
+  padding: 1rem 1.25rem;
+}
+
+.quick-add-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+}
+
+.quick-add-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.85fr auto;
+  gap: 0.875rem;
+  align-items: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.submit-wrap {
+  padding-top: 1.5rem;
+}
+
+@media (max-width: 820px) {
+  .quick-add-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .title-field {
+    grid-column: 1 / -1;
+  }
+  .submit-wrap {
+    padding-top: 0;
+    grid-column: 1 / -1;
+  }
+}

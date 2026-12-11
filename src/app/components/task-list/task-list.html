@@ -1,0 +1,75 @@
+<section class="task-list-page" aria-labelledby="tasks-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="tasks-heading">{{ 'list.heading' | translate }}</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary" (click)="state.resetDemoData()">
+        {{ 'list.resetDemoBtn' | translate }}
+      </button>
+      <a class="btn btn-primary" routerLink="/tasks/new">
+        {{ 'list.newTaskBtn' | translate }}
+      </a>
+    </div>
+  </div>
+
+  <section class="stats-grid" aria-label="Task statistics">
+    <div class="stat-card card">
+      <span class="stat-label">{{ 'stats.total' | translate }}</span>
+      <strong class="stat-value">{{ state.stats().total }}</strong>
+    </div>
+    <div class="stat-card card">
+      <span class="stat-label">{{ 'stats.todo' | translate }}</span>
+      <strong class="stat-value">{{ state.stats().todo }}</strong>
+    </div>
+    <div class="stat-card card">
+      <span class="stat-label">{{ 'stats.inProgress' | translate }}</span>
+      <strong class="stat-value">{{ state.stats().inProgress }}</strong>
+    </div>
+    <div class="stat-card card">
+      <span class="stat-label">{{ 'stats.done' | translate }}</span>
+      <strong class="stat-value">{{ state.stats().done }}</strong>
+    </div>
+    <div class="stat-card card stat-highlight">
+      <span class="stat-label">{{ 'stats.highPriority' | translate }}</span>
+      <strong class="stat-value">{{ state.stats().highPriority }}</strong>
+    </div>
+  </section>
+
+  <app-quick-add-task (taskCreated)="onQuickAdd($event)" />
+
+  <app-task-filter-bar
+    [filter]="state.filter()"
+    (filterChange)="state.setFilter($event)"
+    (resetFilters)="state.resetFilter()"
+  />
+
+  <div aria-live="polite">
+    @if (state.loading()) {
+      <div class="state-box card">
+        <p>{{ 'list.loading' | translate }}</p>
+      </div>
+    } @else if (state.error(); as errorMsg) {
+      <div class="state-box card state-error" role="alert">
+        <p>{{ errorMsg }}</p>
+        <button type="button" class="btn btn-primary" (click)="state.loadTasks()">
+          {{ 'list.errorRetry' | translate }}
+        </button>
+      </div>
+    } @else if (state.filteredTasks().length === 0) {
+      <div class="state-box card">
+        <p>{{ 'list.empty' | translate }}</p>
+      </div>
+    } @else {
+      <div class="tasks-grid">
+        @for (task of state.filteredTasks(); track task.id) {
+          <app-task-card
+            [task]="task"
+            (toggleComplete)="onToggleComplete($event)"
+            (deleteTask)="onDeleteTask($event)"
+          />
+        }
+      </div>
+    }
+  </div>
+</section>
