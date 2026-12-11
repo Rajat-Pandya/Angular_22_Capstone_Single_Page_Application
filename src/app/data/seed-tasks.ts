@@ -1,0 +1,88 @@
+import { Task } from '../models/task.model';
+
+export const SEED_TASKS: Task[] = [
+  {
+    id: 'task-101',
+    title: 'Design responsive navigation shell',
+    description:
+      'Build an accessible top navigation bar with mobile menu support, route indicators, and a live task counter badge.',
+    status: 'done',
+    priority: 'high',
+    category: 'Frontend',
+    dueDate: '2026-12-14',
+    assignee: 'Elena Vance',
+    tags: ['angular', 'a11y', 'css'],
+    createdAt: '2026-12-01T09:00:00.000Z',
+    updatedAt: '2026-12-05T15:30:00.000Z',
+  },
+  {
+    id: 'task-102',
+    title: 'Implement HttpClient CRUD service',
+    description:
+      'Create TaskApiService using Angular HttpClient with typed responses, error handling, and REST endpoints for tasks.',
+    status: 'in-progress',
+    priority: 'high',
+    category: 'Architecture',
+    dueDate: '2026-12-16',
+    assignee: 'Marcus Chen',
+    tags: ['http', 'rxjs', 'rest-api'],
+    createdAt: '2026-12-02T10:15:00.000Z',
+    updatedAt: '2026-12-08T11:20:00.000Z',
+  },
+  {
+    id: 'task-103',
+    title: 'Add reactive form validation for task editor',
+    description:
+      'Use ReactiveFormsModule with custom date validation, inline aria-describedby error messages, and create/edit route support.',
+    status: 'in-progress',
+    priority: 'medium',
+    category: 'Forms',
+    dueDate: '2026-12-18',
+    assignee: 'Priya Nair',
+    tags: ['forms', 'validation'],
+    createdAt: '2026-12-03T14:00:00.000Z',
+    updatedAt: '2026-12-09T09:45:00.000Z',
+  },
+  {
+    id: 'task-104',
+    title: 'Add Spanish (es) localization support',
+    description:
+      'Translate all UI labels, form validation messages, and status badges to support English and Spanish locale switching.',
+    status: 'todo',
+    priority: 'medium',
+    category: 'i18n',
+    dueDate: '2026-12-20',
+    assignee: 'Sofia Morales',
+    tags: ['i18n', 'localization'],
+    createdAt: '2026-12-04T08:30:00.000Z',
+    updatedAt: '2026-12-04T08:30:00.000Z',
+  },
+  {
+    id: 'task-105',
+    title: 'Audit keyboard navigation and ARIA landmarks',
+    description:
+      'Verify skip-to-content link, focus-visible rings, aria-live announcements, and screen reader labels across all routes.',
+    status: 'todo',
+    priority: 'high',
+    category: 'Accessibility',
+    dueDate: '2026-12-22',
+    assignee: 'Elena Vance',
+    tags: ['a11y', 'wcag'],
+    createdAt: '2026-12-05T16:10:00.000Z',
+    updatedAt: '2026-12-05T16:10:00.000Z',
+  },
+  {
+    id: 'task-106',
+    title: 'Write Vitest unit tests and README docs',
+    description:
+      'Cover services, components, pipes, and form validation with unit tests, and document setup, build, and demo steps.',
+    status: 'todo',
+    priority: 'low',
+    category: 'Testing',
+    dueDate: '2026-12-24',
+    assignee: 'Marcus Chen',
+    tags: ['vitest', 'docs'],
+    createdAt: '2026-12-06T12:00:00.000Z',
+    updatedAt: '2026-12-06T12:00:00.000Z',
+  },
+];
