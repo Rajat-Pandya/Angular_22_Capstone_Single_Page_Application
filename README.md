@@ -116,3 +116,20 @@ mock-api/
 4. Click **Details** on any task to open `/tasks/:id`, toggle its completion status, or click **Edit Task** (`/tasks/:id/edit`) to test the Reactive Form and custom due-date validator.
 5. Toggle **EN / ES** in the top navigation bar to switch the entire interface between English and Spanish.
 6. Click **Reset Demo Data** at any time to restore the original 6 seeded tasks.
+
+---
+
+## Screenshots
+
+### Task List & Quick Add (`/tasks`)
+![Task List View](docs/demo/01-task-list.png)
+
+### Form Validation (`/tasks/new`)
+![Form Validation](docs/demo/02-form-validation.png)
+
+### Task Detail View (`/tasks/:id`)
+![Task Detail View](docs/demo/03-task-detail.png)
+
+### Spanish Localization (`ES`)
+![Spanish Localization](docs/demo/04-spanish-i18n.png)
+
